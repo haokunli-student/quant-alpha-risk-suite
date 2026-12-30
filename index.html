@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quant Alpha &amp; Risk Suite — Interactive Showcase</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%231d4ed8'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -60,6 +61,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .brand-dot {
       width: 10px;
@@ -67,6 +70,7 @@
       border-radius: 50%;
       background: var(--accent);
       display: inline-block;
+      flex-shrink: 0;
     }
     .nav-controls {
       display: flex;
@@ -81,20 +85,27 @@
       padding: 6px 10px;
       border-radius: 8px;
       transition: background 0.15s;
+      white-space: nowrap;
     }
     .nav-link:hover {
       background: var(--surface-alt);
       text-decoration: none;
     }
     .lang-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      line-height: 1;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--navy);
       font-weight: 600;
       font-size: 0.85rem;
-      padding: 6px 12px;
+      padding: 0 12px;
       border-radius: 999px;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.15s;
     }
     .lang-btn:hover {
@@ -151,6 +162,7 @@
       transition: all 0.15s;
       cursor: pointer;
       border: 1px solid transparent;
+      white-space: nowrap;
     }
     .btn-primary { background: var(--navy); color: #fff; }
     .btn-primary:hover { background: #1e293b; text-decoration: none; }
@@ -171,7 +183,7 @@
     .trust-num { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
     .trust-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 
-    .section { padding: 36px 0; }
+    .section { padding: 36px 0; scroll-margin-top: 84px; }
     .section-title {
       font-size: 1.45rem;
       font-weight: 800;
@@ -321,7 +333,7 @@
 
     .charts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 18px;
       margin-bottom: 24px;
     }
@@ -332,9 +344,38 @@
       background: #fff;
       cursor: zoom-in;
       transition: box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
     }
     .chart-card:hover { box-shadow: var(--shadow-hover); }
-    .chart-card img { width: 100%; height: auto; display: block; background: #f8fafc; }
+    .chart-media {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(90deg, #f8fafc 25%, #e2e8f0 50%, #f8fafc 75%);
+      background-size: 200% 100%;
+      animation: chart-shimmer 1.4s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+    .chart-media.is-loaded {
+      background: #f8fafc;
+      animation: none;
+    }
+    .chart-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .chart-media.is-loaded img { opacity: 1; }
+    @keyframes chart-shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
     .chart-caption {
       padding: 10px 14px;
       font-size: 0.82rem;
@@ -344,6 +385,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      margin-top: auto;
     }
 
     .caveat-box {
@@ -422,6 +464,30 @@
       .trust-strip { grid-template-columns: repeat(2, 1fr); }
       .pipeline-grid, .metrics-grid, .principles-grid { grid-template-columns: 1fr; }
       .flow-arrow { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 10px 14px;
+      }
+      .brand { font-size: 0.98rem; }
+      .nav-controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+        flex-wrap: nowrap;
+      }
+      .nav-link { font-size: 0.74rem; padding: 5px 4px; }
+      .lang-btn { font-size: 0.74rem; padding: 0 8px; height: 28px; }
+      .section { scroll-margin-top: 96px; padding: 28px 0; }
+      .hero { padding: 36px 0 24px; }
+      .detail-panel { padding: 20px 16px; border-radius: 14px; }
+      .detail-header .btn { padding: 9px 14px; font-size: 0.85rem; }
+      .live-banner { padding: 20px; }
     }
   </style>
 </head>
@@ -681,8 +747,8 @@
           ],
           caveat: "A 16-ETF universe has narrow cross-sectional breadth compared to 1,000+ single stocks, capping achievable ICIR. Furthermore, even with EMA-4 smoothing, 20 bps fees push net Sharpe negative (-0.24)—proving execution cost control matters as much as model accuracy.",
           charts: [
-            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/turnover_cost_frontier.png", cap: "Sharpe decay across 0–20 bps & EMA-1..8 turnover frontier" },
-            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/ic_decay_and_cumulative_ic.png", cap: "Cumulative OOS RankIC (2010–2026) & 1w–8w horizon decay" }
+            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/turnover_cost_frontier.png", cap: "Sharpe decay across 0–20 bps & EMA-1..8 turnover frontier", w: 2681, h: 1336 },
+            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/ic_decay_and_cumulative_ic.png", cap: "Cumulative OOS RankIC (2010–2026) & 1w–8w horizon decay", w: 2683, h: 1457 }
           ]
         },
         zh: {
@@ -695,8 +761,8 @@
           ],
           caveat: "16 只 ETF 的横截面广度远小于千股股票池，限制了 ICIR 上限；同时即便经过 EMA-4 平滑，在 20 bps 更高成本下净 Sharpe 仍为 -0.24——这说明量化策略里“控换手与执行成本”和“刷模型预测精度”同等重要。",
           charts: [
-            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/turnover_cost_frontier.png", cap: "0–20 bps 成本衰减曲线与 EMA 1–8 换手前沿" },
-            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/ic_decay_and_cumulative_ic.png", cap: "2010–2026 累计样本外 RankIC 与 1w–8w 衰减" }
+            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/turnover_cost_frontier.png", cap: "0–20 bps 成本衰减曲线与 EMA 1–8 换手前沿", w: 2681, h: 1336 },
+            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/ic_decay_and_cumulative_ic.png", cap: "2010–2026 累计样本外 RankIC 与 1w–8w 衰减", w: 2683, h: 1457 }
           ]
         }
       },
@@ -714,7 +780,7 @@
           ],
           caveat: "Industry portfolios are cleaner proxies than tradable single stocks and omit short-borrow fees or market impact. The naive volatility-targeting variant shows why dynamic leverage scaling must be paired with turnover penalties in live execution.",
           charts: [
-            { src: "https://raw.githubusercontent.com/haokunli-student/ff-factor-neutralization-audit/main/assets/oos_audit_summary.png", cap: "51-Year OOS cumulative equity, drawdowns, and 0–20 bps Sharpe decay" }
+            { src: "https://raw.githubusercontent.com/haokunli-student/ff-factor-neutralization-audit/main/assets/oos_audit_summary.png", cap: "51-Year OOS cumulative equity, drawdowns, and 0–20 bps Sharpe decay", w: 2520, h: 1280 }
           ]
         },
         zh: {
@@ -727,7 +793,7 @@
           ],
           caveat: "行业组合代理未计入个股融券费与大单冲击成本；同时实验清晰暴露了动态杠杆缩放若不配合换手惩罚，在真实摩擦下反而会损害组合净值。",
           charts: [
-            { src: "https://raw.githubusercontent.com/haokunli-student/ff-factor-neutralization-audit/main/assets/oos_audit_summary.png", cap: "51 年样本外净值/回撤对比与 0–20 bps 成本敏感性" }
+            { src: "https://raw.githubusercontent.com/haokunli-student/ff-factor-neutralization-audit/main/assets/oos_audit_summary.png", cap: "51 年样本外净值/回撤对比与 0–20 bps 成本敏感性", w: 2520, h: 1280 }
           ]
         }
       },
@@ -745,8 +811,8 @@
           ],
           caveat: "In the 2008 GFC, the strictly causal HMM triggered a crisis warning on Day 0, yet its initial mixture VaR breach rate (23.08%) was higher than rolling VaR (12.31%) because an expanding window starting in 2007 had never yet observed -5.6% daily shocks—proof of zero lookahead bias and why production risk combines statistical models with extreme stress scenarios.",
           charts: [
-            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/var_breaches_hmm.png", cap: "Causal HMM Mixture VaR vs. 60D Rolling VaR & crisis probabilities" },
-            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/equity_drawdown_regimes.png", cap: "2007–2026 portfolio equity & drawdowns shaded by causal HMM crisis regimes" }
+            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/var_breaches_hmm.png", cap: "Causal HMM Mixture VaR vs. 60D Rolling VaR & crisis probabilities", w: 2840, h: 1520 },
+            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/equity_drawdown_regimes.png", cap: "2007–2026 portfolio equity & drawdowns shaded by causal HMM crisis regimes", w: 2840, h: 1520 }
           ]
         },
         zh: {
@@ -759,8 +825,8 @@
           ],
           caveat: "2008 年危机爆发时，严格因果的 HMM 虽然在第 0 天即拉响状态预警，但因扩展窗口从 2007 年起步、此前从未见过 -5.6% 级单日暴跌，初期混合 VaR 突破率（23.08%）高于滚动 VaR（12.31%）——这恰恰证明模型未偷看未来，也说明实战风控必须将统计模型与极端情景压测结合。",
           charts: [
-            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/var_breaches_hmm.png", cap: "因果 HMM 混合 VaR vs. 60 日滚动 VaR 突破点与危机概率" },
-            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/equity_drawdown_regimes.png", cap: "2007–2026 组合净值、回撤与 HMM 危机区间着色" }
+            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/var_breaches_hmm.png", cap: "因果 HMM 混合 VaR vs. 60 日滚动 VaR 突破点与危机概率", w: 2840, h: 1520 },
+            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/equity_drawdown_regimes.png", cap: "2007–2026 组合净值、回撤与 HMM 危机区间着色", w: 2840, h: 1520 }
           ]
         }
       }
@@ -799,8 +865,10 @@
       `).join("");
 
       const chartsHtml = t.charts.map((c) => `
-        <div class="chart-card" data-zoom-src="${c.src}">
-          <img src="${c.src}" alt="${c.cap}" loading="lazy" />
+        <div class="chart-card" data-zoom-src="${c.src}" data-zoom-alt="${c.cap}">
+          <div class="chart-media" style="aspect-ratio: ${c.w} / ${c.h};">
+            <img src="${c.src}" alt="${c.cap}" width="${c.w}" height="${c.h}" loading="lazy" />
+          </div>
           <div class="chart-caption">
             <span>${c.cap}</span>
             <span style="color: var(--accent); font-weight: 600; white-space: nowrap;">${ui.zoom_hint}</span>
@@ -834,9 +902,21 @@
         </div>
       `;
 
+      document.querySelectorAll(".chart-media img").forEach((img) => {
+        const markLoaded = () => img.parentElement.classList.add("is-loaded");
+        if (img.complete && img.naturalWidth > 0) {
+          markLoaded();
+        } else {
+          img.addEventListener("load", markLoaded, { once: true });
+          img.addEventListener("error", markLoaded, { once: true });
+        }
+      });
+
       document.querySelectorAll("[data-zoom-src]").forEach((card) => {
         card.addEventListener("click", () => {
-          document.getElementById("lightboxImg").src = card.getAttribute("data-zoom-src");
+          const lbImg = document.getElementById("lightboxImg");
+          lbImg.src = card.getAttribute("data-zoom-src");
+          lbImg.alt = card.getAttribute("data-zoom-alt") || "Enlarged chart";
           document.getElementById("lightbox").classList.add("open");
         });
       });

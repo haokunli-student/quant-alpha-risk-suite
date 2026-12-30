@@ -4,6 +4,8 @@
 
 > **Live Web Showcase (GitHub Pages):** `https://haokunli-student.github.io/quant-alpha-risk-suite/`
 
+![Quant Alpha & Risk Suite — Desktop Showcase Preview](assets/showcase_preview.png)
+
 A zero-dependency, bilingual (English / 中文) interactive web showcase that explains an end-to-end **3-stage quantitative finance research and risk engineering suite** in plain language for both technical reviewers and non-quant stakeholders.
 
 ## Included Open-Source Repositories
