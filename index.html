@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quant Alpha &amp; Risk Suite — Interactive Showcase</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --emerald: #047857;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 10px 28px rgba(15, 23, 42, 0.11);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 0.9rem;
+      color: var(--slate);
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .nav-link:hover {
+      background: var(--surface-alt);
+      text-decoration: none;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero { padding: 56px 0 36px; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+      color: var(--navy);
+    }
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: var(--slate);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.15s;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: #1e293b; text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--navy); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--navy); text-decoration: none; }
+
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .trust-num { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+    .trust-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+    .section { padding: 36px 0; }
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+      max-width: 760px;
+    }
+
+    /* 30-Second Plain Flow Bar */
+    .flow-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .flow-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .flow-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .flow-arrow { color: var(--muted); font-weight: 700; }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .stage-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stage-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .stage-card.active {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.12);
+    }
+    .stage-step {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .stage-card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--navy); }
+    .stage-card p { font-size: 0.88rem; color: var(--slate); margin-bottom: 14px; }
+    .stage-pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--slate);
+    }
+    .stage-card.active .stage-pill { background: var(--accent-soft); color: var(--accent); }
+
+    .detail-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+    .detail-title { font-size: 1.4rem; font-weight: 800; }
+    .detail-repo {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .plain-box {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+    }
+    .plain-box-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .plain-box p { font-size: 0.96rem; color: var(--navy); }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .metric-box { background: var(--surface-alt); border-radius: 12px; padding: 16px; }
+    .metric-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .metric-val { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+    .metric-val.good { color: var(--emerald); }
+    .metric-val.warn { color: var(--amber); }
+    .metric-note { font-size: 0.8rem; color: var(--slate); margin-top: 4px; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .chart-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      cursor: zoom-in;
+      transition: box-shadow 0.2s;
+    }
+    .chart-card:hover { box-shadow: var(--shadow-hover); }
+    .chart-card img { width: 100%; height: auto; display: block; background: #f8fafc; }
+    .chart-caption {
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--slate);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .caveat-box {
+      background: var(--amber-soft);
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .caveat-title { font-size: 0.84rem; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
+    .caveat-box p { font-size: 0.88rem; color: #78350f; }
+
+    .principles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .principle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .principle-card h4 { font-size: 1rem; margin-bottom: 8px; color: var(--navy); }
+    .principle-card p { font-size: 0.88rem; color: var(--slate); }
+
+    .live-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: 16px;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .live-banner h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .live-banner p { font-size: 0.9rem; color: #cbd5e1; max-width: 720px; }
+    .live-tag {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 860px) {
+      .trust-strip { grid-template-columns: repeat(2, 1fr); }
+      .pipeline-grid, .metrics-grid, .principles-grid { grid-template-columns: 1fr; }
+      .flow-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Quant Alpha &amp; Risk Suite</span>
+      </div>
+      <div class="nav-controls">
+        <a class="nav-link" href="#pipeline" data-i18n="nav_suite">3-Stage Suite</a>
+        <a class="nav-link" href="#principles" data-i18n="nav_discipline">Engineering Discipline</a>
+        <a class="nav-link" href="https://github.com/haokunli-student" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="lang-btn" id="langToggle" type="button">切换中文</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-badge" data-i18n="hero_badge">Open-Source Quantitative Finance · CentraleSupélec &amp; ESSEC (BSc AIDAMS)</div>
+      <h1 data-i18n="hero_title">Quant Alpha &amp; Risk Suite</h1>
+      <p class="lead" data-i18n="hero_lead">
+        How do institutional investors pick assets, strip out hidden market bets, and survive financial crashes?
+        This open-source portfolio connects three real-data research systems—from machine-learning return forecasting to 51-year factor auditing and crisis stress-testing.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#pipeline" data-i18n="cta_explore">Explore the 3-Stage System ↓</a>
+        <a class="btn btn-secondary" href="https://github.com/haokunli-student/quant-alpha-risk-suite" target="_blank" rel="noopener" data-i18n="cta_github">Portal Repository ↗</a>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-card">
+          <div class="trust-num">51 yrs</div>
+          <div class="trust-label" data-i18n="trust_1">Rolling OOS factor audit (1975–2026)</div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-num">5,028 days</div>
+          <div class="trust-label" data-i18n="trust_2">Real ETF crisis stress-tests (2007–2026)</div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-num">0–20 bps</div>
+          <div class="trust-label" data-i18n="trust_3">Explicit transaction-cost &amp; turnover ladders</div>
+        </div>
+        <div class="trust-card">
+          <div class="trust-num">100% CI</div>
+          <div class="trust-label" data-i18n="trust_4">Automated anti-lookahead pytest invariants</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pipeline">
+      <h2 class="section-title" data-i18n="pipe_title">How the 3-Stage System Works</h2>
+      <p class="section-sub" data-i18n="pipe_sub">
+        Click any stage below to inspect the plain-English intuition, real out-of-sample numbers, charts, and honest limitations.
+      </p>
+
+      <div class="flow-bar">
+        <div class="flow-step"><span class="flow-num">1</span><span data-i18n="flow_1">Rank Assets with ML (Control Trading Fees)</span></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><span class="flow-num">2</span><span data-i18n="flow_2">Strip Hidden Market &amp; Style Bets (FF5)</span></div>
+        <span class="flow-arrow">→</span>
+        <div class="flow-step"><span class="flow-num">3</span><span data-i18n="flow_3">Spot Crashes Early &amp; Stress-Test Crises</span></div>
+      </div>
+
+      <div class="pipeline-grid" id="stageCards">
+        <div class="stage-card active" data-stage="alpha" tabindex="0" role="button">
+          <div>
+            <div class="stage-step" data-i18n="s1_step">Stage 01 · Upstream Alpha</div>
+            <h3 data-i18n="s1_title">Cross-Sectional ML Alpha Lab</h3>
+            <p data-i18n="s1_desc">Can machine learning rank liquid ETFs every week—and still survive real trading fees?</p>
+          </div>
+          <span class="stage-pill" data-i18n="s1_pill">Ridge · LightGBM · XGBoost · EMA-4</span>
+        </div>
+
+        <div class="stage-card" data-stage="ff5" tabindex="0" role="button">
+          <div>
+            <div class="stage-step" data-i18n="s2_step">Stage 02 · Factor Neutralization</div>
+            <h3 data-i18n="s2_title">FF5 Neutralization &amp; Cost Audit</h3>
+            <p data-i18n="s2_desc">If we mathematically strip out hidden market and style bets, how much safer is the portfolio?</p>
+          </div>
+          <span class="stage-pill" data-i18n="s2_pill">54-Fold OOS · 1975–2026 · Cost Stress</span>
+        </div>
+
+        <div class="stage-card" data-stage="risk" tabindex="0" role="button">
+          <div>
+            <div class="stage-step" data-i18n="s3_step">Stage 03 · Risk &amp; Crisis Shield</div>
+            <h3 data-i18n="s3_title">Multi-Asset Risk Studio</h3>
+            <p data-i18n="s3_desc">Can a causal regime model spot crashes faster than standard VaR across 2008, 2020, and 2022?</p>
+          </div>
+          <span class="stage-pill" data-i18n="s3_pill">Pure-NumPy HMM · Streamlit · CI</span>
+        </div>
+      </div>
+
+      <div class="detail-panel" id="detailPanel"></div>
+    </section>
+
+    <section class="section">
+      <div class="live-banner">
+        <div>
+          <h3 data-i18n="live_title">Live Production Companion: Numerai Classic v6.0 (Private Repo)</h3>
+          <p data-i18n="live_desc">
+            Alongside these three open-source repositories, I run an automated weekly cloud-inference pipeline (HAOKUN_LI) using a 5-target LightGBM ensemble over 1,039 features, embargoed NCORR/NBMC model selection, and diagnostics leakage auditing.
+          </p>
+        </div>
+        <span class="live-tag" data-i18n="live_badge">● Live Weekly Inference</span>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <h2 class="section-title" data-i18n="prin_title">Why Trust These Results?</h2>
+      <p class="section-sub" data-i18n="prin_sub">
+        Backtests are easy to inflate by accident. Every repository in this suite enforces three institutional guardrails.
+      </p>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <h4 data-i18n="p1_t">1. Strict Anti-Lookahead Testing</h4>
+          <p data-i18n="p1_d">Automated unit tests deliberately corrupt future prices and assert that past features, factor betas, and HMM crash probabilities remain bit-for-bit identical.</p>
+        </div>
+        <div class="principle-card">
+          <h4 data-i18n="p2_t">2. Honest Friction &amp; Cost Audits</h4>
+          <p data-i18n="p2_d">Every strategy is tested across 0, 5, 10, and 20 bps fees with drift-adjusted turnover—explicitly documenting when high trading frequency destroys paper profits.</p>
+        </div>
+        <div class="principle-card">
+          <h4 data-i18n="p3_t">3. Reproducible &amp; Open-Source</h4>
+          <p data-i18n="p3_d">No private vendor paywalls or black-box notebooks: public datasets, pinned MIT licenses, modular Python packages, and automated GitHub Actions CI.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div data-i18n="footer_left">© 2026 Haokun LI · Quant Alpha &amp; Risk Suite (MIT License)</div>
+      <div data-i18n="footer_right">Educational &amp; research demonstration only — not investment advice.</div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightboxImg" src="" alt="Enlarged chart" />
+  </div>
+
+  <script>
+    const UI_TEXT = {
+      en: {
+        nav_suite: "3-Stage Suite",
+        nav_discipline: "Engineering Discipline",
+        hero_badge: "Open-Source Quantitative Finance · CentraleSupélec & ESSEC (BSc AIDAMS)",
+        hero_title: "Quant Alpha & Risk Suite",
+        hero_lead: "How do institutional investors pick assets, strip out hidden market bets, and survive financial crashes? This open-source portfolio connects three real-data research systems—from machine-learning return forecasting to 51-year factor auditing and crisis stress-testing.",
+        cta_explore: "Explore the 3-Stage System ↓",
+        cta_github: "Portal Repository ↗",
+        trust_1: "Rolling OOS factor audit (1975–2026)",
+        trust_2: "Real ETF crisis stress-tests (2007–2026)",
+        trust_3: "Explicit transaction-cost & turnover ladders",
+        trust_4: "Automated anti-lookahead pytest invariants",
+        pipe_title: "How the 3-Stage System Works",
+        pipe_sub: "Click any stage below to inspect the plain-English intuition, real out-of-sample numbers, charts, and honest limitations.",
+        flow_1: "Rank Assets with ML (Control Fees)",
+        flow_2: "Strip Hidden Market & Style Bets (FF5)",
+        flow_3: "Spot Crashes Early & Stress-Test Crises",
+        s1_step: "Stage 01 · Upstream Alpha",
+        s1_title: "Cross-Sectional ML Alpha Lab",
+        s1_desc: "Can machine learning rank liquid ETFs every week—and still survive real trading fees?",
+        s1_pill: "Ridge · LightGBM · XGBoost · EMA-4",
+        s2_step: "Stage 02 · Factor Neutralization",
+        s2_title: "FF5 Neutralization & Cost Audit",
+        s2_desc: "If we mathematically strip out hidden market and style bets, how much safer is the portfolio?",
+        s2_pill: "54-Fold OOS · 1975–2026 · Cost Stress",
+        s3_step: "Stage 03 · Risk & Crisis Shield",
+        s3_title: "Multi-Asset Risk Studio",
+        s3_desc: "Can a causal regime model spot crashes faster than standard VaR across 2008, 2020, and 2022?",
+        s3_pill: "Pure-NumPy HMM · Streamlit · CI",
+        live_title: "Live Production Companion: Numerai Classic v6.0 (Private Repo)",
+        live_desc: "Alongside these three open-source repositories, I run an automated weekly cloud-inference pipeline (HAOKUN_LI) using a 5-target LightGBM ensemble over 1,039 features, embargoed NCORR/NBMC model selection, and diagnostics leakage auditing.",
+        live_badge: "● Live Weekly Inference",
+        prin_title: "Why Trust These Results?",
+        prin_sub: "Backtests are easy to inflate by accident. Every repository in this suite enforces three institutional guardrails.",
+        p1_t: "1. Strict Anti-Lookahead Testing",
+        p1_d: "Automated unit tests deliberately corrupt future prices and assert that past features, factor betas, and HMM crash probabilities remain bit-for-bit identical.",
+        p2_t: "2. Honest Friction & Cost Audits",
+        p2_d: "Every strategy is tested across 0, 5, 10, and 20 bps fees with drift-adjusted turnover—explicitly documenting when high trading frequency destroys paper profits.",
+        p3_t: "3. Reproducible & Open-Source",
+        p3_d: "No private vendor paywalls or black-box notebooks: public datasets, pinned MIT licenses, modular Python packages, and automated GitHub Actions CI.",
+        footer_left: "© 2026 Haokun LI · Quant Alpha & Risk Suite (MIT License)",
+        footer_right: "Educational & research demonstration only — not investment advice.",
+        plain_label: "Plain-English Takeaway",
+        caveat_label: "Honest Limitations & Engineering Lesson",
+        zoom_hint: "Click to zoom",
+        open_repo: "Open Repository ↗",
+        open_report: "Read Audit Report ↗"
+      },
+      zh: {
+        nav_suite: "三段式作品集",
+        nav_discipline: "工程防线",
+        hero_badge: "开源量化金融作品集 · CentraleSupélec & ESSEC（BSc AIDAMS）",
+        hero_title: "量化 Alpha 与风控工程套件",
+        hero_lead: "机构投资者如何筛选资产、剥离隐藏的市场风格风险，并在金融危机中活下来？本开源作品集将三套真实数据驱动的量化系统串成完整闭环：从机器学习收益预测，到 51 年因子中性化审计，再到多资产危机压力测试。",
+        cta_explore: "浏览三段式量化系统 ↓",
+        cta_github: "访问门户仓库 ↗",
+        trust_1: "51 年滚动样本外因子审计（1975–2026）",
+        trust_2: "真实 ETF 历史危机压测（2007–2026）",
+        trust_3: "0–20 bps 交易成本与换手率压测",
+        trust_4: "自动化防未来函数 pytest 持续集成",
+        pipe_title: "三段式系统全景（大众也能 30 秒看懂）",
+        pipe_sub: "点击下方任意模块，查看通俗解读、真实样本外实测指标、高清图表与诚实局限性审计。",
+        flow_1: "选资产（ML 预测 + 控手续费）",
+        flow_2: "去隐藏风险（FF5 因子中性化）",
+        flow_3: "防危机暴跌（因果 HMM 预警 + 压测）",
+        s1_step: "第 01 环 · 上游信号预测",
+        s1_title: "横截面机器学习 Alpha 实验室",
+        s1_desc: "用机器学习每周给高流动性 ETF 排序：模型真的能预测未来吗？扣掉真实手续费后还能赚钱吗？",
+        s1_pill: "Ridge · LightGBM · XGBoost · EMA-4",
+        s2_step: "第 02 环 · 中游因子中性化",
+        s2_title: "FF5 因子中性化与成本审计",
+        s2_desc: "用数学投影剥离隐藏的大盘与风格敞口后，组合回撤能压低多少？盲目加波动率目标会踩什么坑？",
+        s2_pill: "54 折 OOS · 1975–2026 · 成本压测",
+        s3_step: "第 03 环 · 下游风险与危机预警",
+        s3_title: "多资产组合风控与危机压测平台",
+        s3_desc: "在 2008 金融危机、2020 疫情熔断与 2022 加息冲击中，因果 HMM 状态模型能否比传统 VaR 更快拉响警报？",
+        s3_pill: "纯 NumPy HMM · Streamlit · CI",
+        live_title: "配套实盘生产系统：Numerai Classic v6.0（私密仓库）",
+        live_desc: "除上述 3 个公开可复现仓库外，我还维护一套云端自动周更推理流水线（HAOKUN_LI）：基于 1,039 特征的 5 目标 LightGBM 集成、官方 NCORR/NBMC 口径选模与全量重训 Diagnostics 泄露审计。",
+        live_badge: "● 线上自动周更运行中",
+        prin_title: "为什么这些实测结果值得信赖？",
+        prin_sub: "金融回测极易因不经意的数据泄露而虚高。本作品集的每一个仓库都强制执行三条机构级红线。",
+        p1_t: "1. 严格防未来函数（单元测试兜底）",
+        p1_d: "自动化单元测试会故意篡改未来价格，并断言历史特征、因子 Beta 与 HMM 危机概率在比特级别完全不变。",
+        p2_t: "2. 诚实的交易摩擦与成本审计",
+        p2_d: "所有策略都在 0 / 5 / 10 / 20 bps 手续费和漂移调整换手率下实测，绝不隐瞒高频调仓侵蚀纸面收益的事实。",
+        p3_t: "3. 100% 公开数据与开源可复现",
+        p3_d: "不依赖付费黑盒数据，全部采用公开市场数据、MIT 开源协议、模块化 Python 架构与 GitHub Actions 自动测试。",
+        footer_left: "© 2026 Haokun LI · Quant Alpha & Risk Suite（MIT License）",
+        footer_right: "仅用于量化研究与工程展示，不构成任何投资建议。",
+        plain_label: "通俗解读（解决什么真实问题）",
+        caveat_label: "诚实局限性与工程教训",
+        zoom_hint: "点击放大查看",
+        open_repo: "打开 GitHub 仓库 ↗",
+        open_report: "查看完整审计报告 ↗"
+      }
+    };
+
+    const STAGES = {
+      alpha: {
+        repoUrl: "https://github.com/haokunli-student/cross-sectional-ml-alpha-lab",
+        reportUrl: "https://github.com/haokunli-student/cross-sectional-ml-alpha-lab/blob/main/reports/audit_report.md",
+        repoSlug: "haokunli-student/cross-sectional-ml-alpha-lab",
+        en: {
+          title: "Cross-Sectional ML Alpha Lab",
+          plain: "Every week from 2010 to 2026 (885 weeks), three ML models (Ridge, LightGBM, XGBoost) rank 16 major ETFs using strictly past price/volatility signals. The raw ensemble predicted rankings well, but traded so aggressively (1,970% annual turnover) that realistic 10 bps fees turned its profit negative. Adding a simple causal smoothing filter (EMA-4) cut trading in half, preserved predictive accuracy, and restored positive net returns.",
+          metrics: [
+            { label: "Annual Turnover (Raw → EMA-4)", val: "1,970% → 1,007%", cls: "good", note: "Cut trading friction nearly in half" },
+            { label: "10 bps Net Sharpe (Raw → EMA-4)", val: "-0.17 → +0.05", cls: "good", note: "Restored positive net performance after fees" },
+            { label: "10 bps Max Drawdown (Raw → EMA-4)", val: "-32.5% → -19.9%", cls: "good", note: "RankIC stayed strong at +0.0485 (0.88 ICIR)" }
+          ],
+          caveat: "A 16-ETF universe has narrow cross-sectional breadth compared to 1,000+ single stocks, capping achievable ICIR. Furthermore, even with EMA-4 smoothing, 20 bps fees push net Sharpe negative (-0.24)—proving execution cost control matters as much as model accuracy.",
+          charts: [
+            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/turnover_cost_frontier.png", cap: "Sharpe decay across 0–20 bps & EMA-1..8 turnover frontier" },
+            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/ic_decay_and_cumulative_ic.png", cap: "Cumulative OOS RankIC (2010–2026) & 1w–8w horizon decay" }
+          ]
+        },
+        zh: {
+          title: "横截面机器学习 Alpha 实验室",
+          plain: "在 2010–2026 年共 885 个交易周中，我们用 Ridge、LightGBM、XGBoost 对 16 只高流动性 ETF 做严格防泄露的滚动预测。原始模型集成虽有不错的排序预测力（RankIC +0.0473），但年化换手高达 1,970%，在 10 bps 真实成本下净 Sharpe 跌至 -0.17；加入严格因果的 EMA-4 信号平滑后，换手直接腰斩至 1,007%，不仅保住了预测力（+0.0485），还将 10 bps 净 Sharpe 翻正为 +0.05。",
+          metrics: [
+            { label: "年化换手率（原始 → EMA-4 平滑）", val: "1,970% → 1,007%", cls: "good", note: "交易摩擦直接腰斩" },
+            { label: "10 bps 净 Sharpe（原始 → EMA-4）", val: "-0.17 → +0.05", cls: "good", note: "扣费后由负转正" },
+            { label: "10 bps 最大回撤（原始 → EMA-4）", val: "-32.5% → -19.9%", cls: "good", note: "保持 RankIC +0.0485 与 0.88 ICIR" }
+          ],
+          caveat: "16 只 ETF 的横截面广度远小于千股股票池，限制了 ICIR 上限；同时即便经过 EMA-4 平滑，在 20 bps 更高成本下净 Sharpe 仍为 -0.24——这说明量化策略里“控换手与执行成本”和“刷模型预测精度”同等重要。",
+          charts: [
+            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/turnover_cost_frontier.png", cap: "0–20 bps 成本衰减曲线与 EMA 1–8 换手前沿" },
+            { src: "https://raw.githubusercontent.com/haokunli-student/cross-sectional-ml-alpha-lab/main/assets/ic_decay_and_cumulative_ic.png", cap: "2010–2026 累计样本外 RankIC 与 1w–8w 衰减" }
+          ]
+        }
+      },
+      ff5: {
+        repoUrl: "https://github.com/haokunli-student/ff-factor-neutralization-audit",
+        reportUrl: "https://github.com/haokunli-student/ff-factor-neutralization-audit/blob/main/reports/audit_report.md",
+        repoSlug: "haokunli-student/ff-factor-neutralization-audit",
+        en: {
+          title: "Fama-French 5-Factor Neutralization & Cost Audit",
+          plain: "Many investment strategies look good only because they secretly ride broad market or style waves. Across 51 years of Ken French industry data (1975–2026), we mathematically projected out Fama-French 5-factor exposures. The neutralized portfolio cut worst-case drawdown by nearly a third and improved statistical alpha significance—while testing a popular 'volatility targeting' add-on revealed a hidden trap of exploding turnover.",
+          metrics: [
+            { label: "Max Drawdown (Baseline → Neutralized)", val: "-29.01% → -20.69%", cls: "good", note: "Annual volatility fell from 7.81% to 5.33%" },
+            { label: "FF5 HAC Alpha t-stat", val: "3.69 → 3.88", cls: "good", note: "Factor exposure sum(|β|) cut 0.498 → 0.256" },
+            { label: "Naive Vol-Target Lesson (20 bps)", val: "478.3% TO / 0.204 S", cls: "warn", note: "Sharpe halved from 0.402 due to leverage churn" }
+          ],
+          caveat: "Industry portfolios are cleaner proxies than tradable single stocks and omit short-borrow fees or market impact. The naive volatility-targeting variant shows why dynamic leverage scaling must be paired with turnover penalties in live execution.",
+          charts: [
+            { src: "https://raw.githubusercontent.com/haokunli-student/ff-factor-neutralization-audit/main/assets/oos_audit_summary.png", cap: "51-Year OOS cumulative equity, drawdowns, and 0–20 bps Sharpe decay" }
+          ]
+        },
+        zh: {
+          title: "Fama-French 五因子中性化与成本审计",
+          plain: "很多策略表面收益高，其实只是暗中押注了大盘或特定风格。我们在 1975–2026 年长达 51 年（54 折滚动样本外）的 Ken French 49 行业数据上，用正交投影剔除 FF5 因子暴露。中性化将最大回撤压低了近三分之一并提升了纯 Alpha 显著性；同时我们实测揭示：盲目叠加“波动率目标杠杆”会把换手推高到 478.3%，在 20 bps 成本下净效用大幅退化。",
+          metrics: [
+            { label: "最大回撤（基线 → FF5 中性化）", val: "-29.01% → -20.69%", cls: "good", note: "年化波动从 7.81% 降至 5.33%" },
+            { label: "事后 FF5 HAC Alpha t 统计量", val: "3.69 → 3.88", cls: "good", note: "因子暴露和 sum(|β|) 从 0.498 降至 0.256" },
+            { label: "Naive 波动率目标教训（20 bps）", val: "478.3% 换手 / 0.204 S", cls: "warn", note: "高换手导致 Sharpe 从 0.402 腰斩" }
+          ],
+          caveat: "行业组合代理未计入个股融券费与大单冲击成本；同时实验清晰暴露了动态杠杆缩放若不配合换手惩罚，在真实摩擦下反而会损害组合净值。",
+          charts: [
+            { src: "https://raw.githubusercontent.com/haokunli-student/ff-factor-neutralization-audit/main/assets/oos_audit_summary.png", cap: "51 年样本外净值/回撤对比与 0–20 bps 成本敏感性" }
+          ]
+        }
+      },
+      risk: {
+        repoUrl: "https://github.com/haokunli-student/multi-asset-risk-studio",
+        reportUrl: "https://github.com/haokunli-student/multi-asset-risk-studio/blob/main/README.md",
+        repoSlug: "haokunli-student/multi-asset-risk-studio",
+        en: {
+          title: "Multi-Asset Risk & Crisis Stress-Testing Studio",
+          plain: "Traditional risk tools (like 60-day rolling VaR) look backward too slowly—by the time they warn you of danger, the crash is already underway. We built a pure-NumPy causal 2-state Hidden Markov Model and interactive Streamlit dashboard across 20 years of real ETFs (2007–2026) to detect Calm vs. Crisis regimes in real time and replay the 2008 GFC, 2020 COVID crash, and 2022 rate-hike shock.",
+          metrics: [
+            { label: "95% VaR Breach Rate (Target 5.00%)", val: "6.72% → 5.05%", cls: "good", note: "Causal HMM vs. 60D Rolling VaR (60/40)" },
+            { label: "2022 Rate-Shock Warning Lag", val: "28 days → 3 days", cls: "good", note: "Crisis breach rate dropped 9.18% → 6.12%" },
+            { label: "Min-Variance Benchmark (2007–2026)", val: "0.91 Sharpe / -16.9%", cls: "good", note: "Fixed SLSQP scaling bug vs. 60/40 (-31.4%)" }
+          ],
+          caveat: "In the 2008 GFC, the strictly causal HMM triggered a crisis warning on Day 0, yet its initial mixture VaR breach rate (23.08%) was higher than rolling VaR (12.31%) because an expanding window starting in 2007 had never yet observed -5.6% daily shocks—proof of zero lookahead bias and why production risk combines statistical models with extreme stress scenarios.",
+          charts: [
+            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/var_breaches_hmm.png", cap: "Causal HMM Mixture VaR vs. 60D Rolling VaR & crisis probabilities" },
+            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/equity_drawdown_regimes.png", cap: "2007–2026 portfolio equity & drawdowns shaded by causal HMM crisis regimes" }
+          ]
+        },
+        zh: {
+          title: "多资产组合风控与危机压测平台",
+          plain: "传统风险指标（如 60 日滚动 VaR）反应滞后，往往跌了一大截才开始报警。我们用纯 NumPy 手写严格因果的 2 状态高斯隐马尔可夫模型（HMM）与交互式 Streamlit 仪表盘，在 2007–2026 年 5,028 个交易日的真实 ETF 数据上实时区分“平稳态”与“危机态”，并完整回放 2008 金融危机、2020 疫情熔断和 2022 加息冲击。",
+          metrics: [
+            { label: "95% VaR 突破率（理论目标 5.00%）", val: "6.72% → 5.05%", cls: "good", note: "经典 60/40 组合全样本校准显著改善" },
+            { label: "2022 加息冲击预警滞后", val: "28 天 → 3 天", cls: "good", note: "窗口突破率由 9.18% 降至 6.12%" },
+            { label: "最小方差组合实测（2007–2026）", val: "Sharpe 0.91 / -16.9%", cls: "good", note: "修复 SLSQP 数值缩放 Bug，远稳于 60/40 (-31.4%)" }
+          ],
+          caveat: "2008 年危机爆发时，严格因果的 HMM 虽然在第 0 天即拉响状态预警，但因扩展窗口从 2007 年起步、此前从未见过 -5.6% 级单日暴跌，初期混合 VaR 突破率（23.08%）高于滚动 VaR（12.31%）——这恰恰证明模型未偷看未来，也说明实战风控必须将统计模型与极端情景压测结合。",
+          charts: [
+            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/var_breaches_hmm.png", cap: "因果 HMM 混合 VaR vs. 60 日滚动 VaR 突破点与危机概率" },
+            { src: "https://raw.githubusercontent.com/haokunli-student/multi-asset-risk-studio/main/assets/equity_drawdown_regimes.png", cap: "2007–2026 组合净值、回撤与 HMM 危机区间着色" }
+          ]
+        }
+      }
+    };
+
+    let currentLang = "en";
+    let currentStage = "alpha";
+
+    function applyTranslations() {
+      const dict = UI_TEXT[currentLang];
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("langToggle").textContent = currentLang === "en" ? "切换中文" : "Switch to EN";
+      renderStage(currentStage);
+    }
+
+    function renderStage(stageKey) {
+      currentStage = stageKey;
+      const stage = STAGES[stageKey];
+      const t = stage[currentLang];
+      const ui = UI_TEXT[currentLang];
+
+      document.querySelectorAll(".stage-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.stage === stageKey);
+      });
+
+      const metricsHtml = t.metrics.map((m) => `
+        <div class="metric-box">
+          <div class="metric-label">${m.label}</div>
+          <div class="metric-val ${m.cls}">${m.val}</div>
+          <div class="metric-note">${m.note}</div>
+        </div>
+      `).join("");
+
+      const chartsHtml = t.charts.map((c) => `
+        <div class="chart-card" data-zoom-src="${c.src}">
+          <img src="${c.src}" alt="${c.cap}" loading="lazy" />
+          <div class="chart-caption">
+            <span>${c.cap}</span>
+            <span style="color: var(--accent); font-weight: 600; white-space: nowrap;">${ui.zoom_hint}</span>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("detailPanel").innerHTML = `
+        <div class="detail-header">
+          <div>
+            <div class="detail-title">${t.title}</div>
+            <div class="detail-repo">${stage.repoSlug}</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="${stage.repoUrl}" target="_blank" rel="noopener">${ui.open_repo}</a>
+            <a class="btn btn-secondary" href="${stage.reportUrl}" target="_blank" rel="noopener">${ui.open_report}</a>
+          </div>
+        </div>
+
+        <div class="plain-box">
+          <div class="plain-box-label">${ui.plain_label}</div>
+          <p>${t.plain}</p>
+        </div>
+
+        <div class="metrics-grid">${metricsHtml}</div>
+        <div class="charts-grid">${chartsHtml}</div>
+
+        <div class="caveat-box">
+          <div class="caveat-title">${ui.caveat_label}</div>
+          <p>${t.caveat}</p>
+        </div>
+      `;
+
+      document.querySelectorAll("[data-zoom-src]").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.getElementById("lightboxImg").src = card.getAttribute("data-zoom-src");
+          document.getElementById("lightbox").classList.add("open");
+        });
+      });
+    }
+
+    document.querySelectorAll(".stage-card").forEach((card) => {
+      card.addEventListener("click", () => renderStage(card.dataset.stage));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          renderStage(card.dataset.stage);
+        }
+      });
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "zh" : "en";
+      applyTranslations();
+    });
+
+    document.getElementById("lightbox").addEventListener("click", () => {
+      document.getElementById("lightbox").classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    });
+
+    applyTranslations();
+  </script>
+</body>
+</html>
