@@ -1,5 +1,6 @@
 # Quant Alpha & Risk Suite — Interactive Showcase
 
+[![GitHub Pages](https://github.com/haokunli-student/quant-alpha-risk-suite/actions/workflows/pages/pages-build-deployment/badge.svg)](https://haokunli-student.github.io/quant-alpha-risk-suite/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **Live Web Showcase (GitHub Pages):** `https://haokunli-student.github.io/quant-alpha-risk-suite/`
